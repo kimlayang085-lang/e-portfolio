@@ -59,7 +59,6 @@ ul{list-style:none;}
 button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
 img{max-width:100%;display:block;}
 
-/* ============ AMBIENT BACKGROUND (static, subtle) ============ */
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
@@ -70,7 +69,6 @@ html[data-theme="light"] body::before{
     radial-gradient(700px 440px at 12% -8%, var(--accent-soft), transparent 60%);
 }
 
-/* ============ NAV ============ */
 .hud-nav{
   position:fixed;top:0;left:0;height:100vh;width:var(--nav-w);
   padding:36px 28px;
@@ -143,7 +141,6 @@ html[data-theme="light"] .theme-toggle .knob{transform:translateX(16px);}
 .nav-toggle.open span:nth-child(2){opacity:0;}
 .nav-toggle.open span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg);}
 
-/* ============ LAYOUT ============ */
 main{margin-left:var(--nav-w);position:relative;z-index:1;}
 section{
   padding:88px 64px;
@@ -178,7 +175,6 @@ section:last-of-type{border-bottom:none;}
 .btn-secondary{border:1px solid var(--line-strong);color:var(--text);background:transparent;}
 .btn-secondary:hover{background:var(--panel);border-color:var(--accent-line);transform:translateY(-1px);}
 
-/* ============ HERO ============ */
 #hero{
   min-height:auto;display:flex;flex-direction:column;justify-content:center;
   padding-top:56px;padding-bottom:64px;
@@ -211,7 +207,6 @@ section:last-of-type{border-bottom:none;}
 }
 .hero-photo img{width:100%;height:100%;object-fit:cover;}
 
-/* ============ ABOUT ============ */
 .about-grid{display:grid;grid-template-columns:1fr;}
 .about-panel{
   padding:40px;display:grid;grid-template-columns:0.6fr 0.4fr;gap:32px;align-items:center;
@@ -235,7 +230,6 @@ section:last-of-type{border-bottom:none;}
 .focus-list li{display:none;}
 .focus-num{display:none;}
 
-/* ============ PROJECTS ============ */
 .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
 @media (max-width:1100px){.projects-grid{grid-template-columns:1fr;}}
 .project-card{
@@ -308,7 +302,6 @@ html[data-theme="light"] .project-thumb-arrow{background:rgba(255,255,255,0.85);
 .project-card[data-major]{display:none;}
 .project-card[data-major].show{display:flex;}
 
-/* ============ SKILLS ============ */
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
 @media (max-width:1000px){.skills-grid{grid-template-columns:1fr 1fr;}}
 @media (max-width:640px){.skills-grid{grid-template-columns:1fr;}}
@@ -328,7 +321,6 @@ html[data-theme="light"] .project-thumb-arrow{background:rgba(255,255,255,0.85);
 .skill-bar{height:3px;background:var(--line);border-radius:4px;position:relative;overflow:hidden;}
 .skill-bar-fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width 1s cubic-bezier(.16,.8,.3,1);}
 
-/* ============ RESUME ============ */
 .resume-box{display:flex;justify-content:space-between;align-items:center;padding:36px 40px;flex-wrap:wrap;gap:24px;}
 .resume-info{display:flex;align-items:center;gap:18px;}
 .resume-icon{
@@ -338,7 +330,6 @@ html[data-theme="light"] .project-thumb-arrow{background:rgba(255,255,255,0.85);
 .resume-info h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:4px;}
 .resume-info p{color:var(--text-faint);font-size:0.85rem;}
 
-/* ============ CONTACT ============ */
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr;}}
 .contact-list{padding:12px 6px;}
@@ -359,8 +350,11 @@ html[data-theme="light"] input,html[data-theme="light"] textarea{background:rgba
 input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
 textarea{resize:vertical;min-height:110px;}
 .form-note{font-size:0.78rem;color:var(--text-faint);margin-top:-8px;}
+.form-status{font-size:0.82rem;margin-top:-6px;display:none;}
+.form-status.show{display:block;}
+.form-status.success{color:var(--accent);}
+.form-status.error{color:#e05c5c;}
 
-/* ============ FOOTER ============ */
 footer{
   padding:36px 64px 56px;font-size:0.82rem;color:var(--text-faint);
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
@@ -368,11 +362,9 @@ footer{
 .back-top{display:flex;align-items:center;gap:8px;color:var(--text-dim);transition:color .15s;}
 .back-top:hover{color:var(--accent);}
 
-/* ============ REVEAL ============ */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s cubic-bezier(.16,.8,.3,1);}
 .reveal.revealed{opacity:1;transform:translateY(0);}
 
-/* ============ RESPONSIVE ============ */
 @media (max-width:960px){
   .hud-nav{transform:translateX(-100%);}
   .hud-nav.open{transform:translateX(0);}
@@ -457,7 +449,7 @@ footer{
 
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">View Projects →</a>
-          <a href="#resume" class="btn btn-secondary">Download Resume</a>
+          <a href="files/KimLayang_CV.pdf" class="btn btn-secondary" download="KimLayang_CV.pdf">Download Resume</a>
         </div>
       </div>
 
@@ -953,7 +945,7 @@ footer{
           <p>PDF · 1 page</p>
         </div>
       </div>
-      <a href="#" class="btn btn-primary">Download PDF ↓</a>
+      <a href="files/KimLayang_CV.pdf" class="btn btn-primary" download="KimLayang_CV.pdf">Download PDF ↓</a>
     </div>
   </section>
 
@@ -988,21 +980,22 @@ footer{
         </li>
       </ul>
 
-      <form class="contact-form glass reveal" onsubmit="event.preventDefault(); document.getElementById('formMsg').style.display='block'; this.reset();">
+      <form class="contact-form glass reveal" id="contactForm" action="https://formspree.io/f/moedgree" method="POST">
         <div>
-          <label class="field-label">Name</label>
-          <input type="text" required>
+          <label class="field-label" for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" required>
         </div>
         <div>
-          <label class="field-label">Email</label>
-          <input type="email" required>
+          <label class="field-label" for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" required>
         </div>
         <div>
-          <label class="field-label">Message</label>
-          <textarea required></textarea>
+          <label class="field-label" for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" required></textarea>
         </div>
-        <p class="form-note" id="formMsg" style="display:none;">This is a static demo form — connect it to a form service (e.g. Formspree) to receive messages.</p>
-        <a href="#" class="btn btn-primary" style="align-self:flex-start;" onclick="this.closest('form').requestSubmit()">Send Message →</a>
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message →</button>
       </form>
     </div>
   </section>
@@ -1014,7 +1007,6 @@ footer{
 </main>
 
 <script>
-/* ============ THEME TOGGLE ============ */
 const themeBtn = document.getElementById('themeBtn');
 const themeLabel = document.getElementById('themeLabel');
 const root = document.documentElement;
@@ -1026,7 +1018,6 @@ themeBtn.addEventListener('click', () => {
   else { root.setAttribute('data-theme','light'); themeLabel.textContent='Light mode'; localStorage.setItem('kl-theme','light'); }
 });
 
-/* ============ MOBILE NAV ============ */
 const navToggle = document.getElementById('navToggle');
 const hudNav = document.getElementById('hudNav');
 navToggle.addEventListener('click', () => {
@@ -1037,7 +1028,6 @@ document.querySelectorAll('.toc-link').forEach(a => {
   a.addEventListener('click', () => { hudNav.classList.remove('open'); navToggle.classList.remove('open'); });
 });
 
-/* ============ ACTIVE NAV TRACKING ============ */
 const sections = document.querySelectorAll('main section');
 const links = document.querySelectorAll('.toc-link');
 function onScroll(){
@@ -1051,7 +1041,6 @@ function onScroll(){
 window.addEventListener('scroll', onScroll);
 onScroll();
 
-/* ============ SKILL BARS ============ */
 const skillRows = document.querySelectorAll('.skill-row');
 const skillObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -1064,7 +1053,6 @@ const skillObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.3 });
 skillRows.forEach(el => skillObserver.observe(el));
 
-/* ============ PROJECT CAROUSELS ============ */
 document.querySelectorAll('.project-thumb').forEach(thumb => {
   const track = thumb.querySelector('.project-thumb-track');
   if (!track) return;
@@ -1091,7 +1079,6 @@ document.querySelectorAll('.project-thumb').forEach(thumb => {
   nextBtn.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
 });
 
-/* ============ PROJECT FILTERING ============ */
 function filterProjects(filter) {
   const buttons = document.querySelectorAll('.project-filter-btn');
   const projects = document.querySelectorAll('[data-major]');
@@ -1111,7 +1098,6 @@ function filterProjects(filter) {
   });
 }
 
-/* ============ SCROLL REVEAL ============ */
 const revealEls = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -1119,6 +1105,36 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 revealEls.forEach(el => revealObserver.observe(el));
+
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = contactForm.querySelector('button[type="submit"]');
+  formStatus.className = 'form-status show';
+  formStatus.textContent = 'Sending...';
+  btn.disabled = true;
+  try {
+    const res = await fetch(contactForm.action, {
+      method: 'POST',
+      body: new FormData(contactForm),
+      headers: { Accept: 'application/json' }
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      const msg = data.errors ? data.errors.map(err => err.message).join(', ') : 'Something went wrong. Please try again.';
+      throw new Error(msg);
+    }
+    formStatus.className = 'form-status show success';
+    formStatus.textContent = 'Thanks! Your message has been sent.';
+    contactForm.reset();
+  } catch (err) {
+    formStatus.className = 'form-status show error';
+    formStatus.textContent = err.message || 'Something went wrong. Please try again.';
+  } finally {
+    btn.disabled = false;
+  }
+});
 </script>
 
 </body>
